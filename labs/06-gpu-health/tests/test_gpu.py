@@ -27,3 +27,8 @@ class GPU(unittest.TestCase):
         run.return_value.stdout='0,u,g,60,0,100,20'
         with redirect_stdout(StringIO()): self.assertEqual(main([]),0)
         self.assertTrue(run.call_args.kwargs['check'])
+
+    def test_large_finite_memory_ratio(self):
+        device = inspect('0,u,g,60,1e308,1e308,20')[0]
+        self.assertEqual(device['memory_percent'], 100.0)
+        self.assertEqual(device['alerts'], ['high_memory'])
