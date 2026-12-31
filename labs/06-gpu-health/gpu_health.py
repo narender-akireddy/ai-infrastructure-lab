@@ -19,7 +19,7 @@ def inspect(raw, temperature=85, memory=90):
         temp, used, total, util = map(float, values)
         if not all(map(math.isfinite, (temp, used, total, util))) or not (0 <= temp <= 150 and 0 <= used <= total and total > 0 and 0 <= util <= 100):
             raise ValueError('invalid telemetry')
-        pct = 100 * used / total
+        pct = 100 * (used / total)
         alerts = []
         if temp >= temperature: alerts.append('high_temperature')
         if pct >= memory: alerts.append('high_memory')
